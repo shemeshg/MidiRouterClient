@@ -83,6 +83,7 @@ public:
 
         recreateEasyConfig(presetControlEasyConfigs, recreatePreseControltOnOff);
         obj["name"] = name();
+        obj["description"] = description();
         obj["uuid"] = uuid();
         obj["isEnabled"] = isEnabled();
         obj["midiControlOn"] = midiControlOn()->genJson();

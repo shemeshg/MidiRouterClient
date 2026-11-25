@@ -30,6 +30,7 @@ class MidiRoutePresetPrivate : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged )
+    Q_PROPERTY(QString description READ description WRITE setDescription NOTIFY descriptionChanged )
     Q_PROPERTY(QString uuidPrivate READ uuidPrivate WRITE setUuidPrivate NOTIFY uuidPrivateChanged )
     Q_PROPERTY(bool isEnabled READ isEnabled WRITE setIsEnabled NOTIFY isEnabledChanged )
     Q_PROPERTY(PresetMidiControl * midiControlOn READ midiControlOn  NOTIFY midiControlOnChanged )
@@ -60,6 +61,18 @@ void setName(const QString &newName)
             return;
         m_name = newName;
         emit nameChanged();
+    }
+
+
+    
+    QString description() const{return m_description;} 
+    
+void setDescription(const QString &newDescription)
+    {
+        if (m_description == newDescription)
+            return;
+        m_description = newDescription;
+        emit descriptionChanged();
     }
 
 
@@ -202,6 +215,7 @@ void setIsEnabled(const bool newIsEnabled)
     
 signals:
     void nameChanged();
+    void descriptionChanged();
     void uuidPrivateChanged();
     void isEnabledChanged();
     void midiControlOnChanged();
@@ -223,6 +237,7 @@ protected:
 
 private:
     QString m_name ;
+    QString m_description ;
     QString m_uuidPrivate ;
     bool m_isEnabled = false;
     

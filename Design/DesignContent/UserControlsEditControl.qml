@@ -256,6 +256,7 @@ ColumnLayout {
 
                 property var currentDd: findDropdownByUuid(control.dropdownListUuid)
                 RowLayout {
+                    Layout.margins:  Constants.font.pixelSize
                     CoreLabel { text: "name:" }
                     CoreTextField {
                         text:  currentDd.name
@@ -268,6 +269,7 @@ ColumnLayout {
                 }
                 CoreTextArea {
                     text:  currentDd.data
+                    Layout.margins:  Constants.font.pixelSize
                     Layout.fillWidth: true
                     onTextEdited: ()=>{
                         currentDd.data = text

@@ -207,6 +207,10 @@ private:
     {
         preset->setIsEnabled(getJson<bool>(valueObj["isEnabled"]));
         preset->setName(getJson<QString>(valueObj["name"]));
+        if (valueObj["description"].isString()) {
+            preset->setDescription(getJson<QString>(valueObj["description"]));
+        }
+
 
         updateMidiControl(preset->midiControlOn(), valueObj["midiControlOn"],
                           PresetMidiControl::PresetMidiType::PRESET_ON);

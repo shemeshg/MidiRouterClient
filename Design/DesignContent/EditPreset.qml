@@ -46,19 +46,36 @@ ColumnLayout {
     }
 
 
-    RowLayout {
+    GroupBox {
         Layout.margins:  Constants.font.pixelSize
+        Layout.fillWidth: true
+        ColumnLayout {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            RowLayout {
+                CoreLabel {
+                    text: "Name"
+                }
+                CoreTextField {
+                    id: nameId
+                    Layout.fillWidth: true
+                    text: editedPreset.name
+                    onTextEdited: ()=>{
+                                      editedPreset.name = nameId.text;
+                                  }
+                }
+            }
+            RowLayout {
+                CoreTextArea {
+                    text:  editedPreset.description
+                    placeholderText: "Description"
+                    Layout.fillWidth: true
+                    onTextEdited: ()=>{
+                        editedPreset.description = text
+                    }
+                }
+            }
 
-        CoreLabel {
-            text: "Name"
-        }
-        CoreTextField {
-            id: nameId
-            Layout.fillWidth: true
-            text: editedPreset.name
-            onTextEdited: ()=>{
-                             editedPreset.name = nameId.text;
-                          }
         }
     }
 
