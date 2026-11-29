@@ -20,6 +20,7 @@ public:
     }
 
     bool isLoadConfig = false;
+    bool isSaveConfig = false;
     bool isQuit = false;
     bool isCustomServerPort = false;
     int customServerPort = 0;

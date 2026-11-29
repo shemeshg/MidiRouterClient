@@ -70,6 +70,13 @@ void ParsedArguments::parseArgumentsMain(int argc, char *argv[]) {
         loadConfigDesc
         );
 
+    QString saveConfigDesc = "download config (local or remote).\n"
+                             "  --config-file  <path>    Full path to config file.\n"
+                             "  --address <address>      Remote address (ip:port).\n";
+    QCommandLineOption saveConfigOption(
+        QStringList() << "download-config",
+        saveConfigDesc
+        );
 
     QString quitDesc = "Quit server (local or remote).\n"
                         "  --address <address>      Remote address (ip:port).\n";
@@ -85,6 +92,7 @@ void ParsedArguments::parseArgumentsMain(int argc, char *argv[]) {
     parser.addOption(configFileOption);
     parser.addOption(serverPortOption);
     parser.addOption(loadConfigOption);
+    parser.addOption(saveConfigOption);
     parser.addOption(quitOption);
 
     parser.process(tempApp);
@@ -137,6 +145,11 @@ void ParsedArguments::parseArgumentsMain(int argc, char *argv[]) {
     if (parser.isSet(loadConfigOption)) {
         mode = RunMode::ApplyDefaultPreset;
         isLoadConfig = true;
+    }
+
+    if (parser.isSet(saveConfigOption)) {
+        mode = RunMode::ApplyDefaultPreset;
+        isSaveConfig = true;
     }
 }
 
@@ -219,6 +232,24 @@ int ParsedArguments::runApplyDefaultPreset(int argc, char *argv[]){
         }
     }
 
+    if (isSaveConfig){
+        QFile file(noneDefaultServerConfigFile);
+
+
+        if (file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        {
+            QJsonDocument doc(bl.midiClientConnection()->userDataConfig()->genJson());
+            file.write(doc.toJson(QJsonDocument::Indented)); // or Compact
+            file.close();
+        }
+        else
+        {
+            qWarning() << "Failed to open file:" << file.errorString();
+        }
+
+
+        return 0;
+    }
 
     if (isRegexPresetName){
 
