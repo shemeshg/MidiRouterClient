@@ -259,15 +259,7 @@ void BalData::updateServerStatus()
 
 void BalData::applyConfig(const QJSValue &callback)
 {
-    if (midiClientConnection()->serverStatus() != MidiClientConnectionPrivate::ServerStatus::RUNNING){
-        qDebug()<<"Not connected";
-        return;
-    }
-    auto json = mcc->midiClientConnection->userDataConfig()->genJson();
-
-    QJsonDocument jsonDoc(json);
-    QString s=jsonDoc.toJson(QJsonDocument::Compact);
-    mcc->invokeMethod("wcuserdata", "applyConfig", {s}, true, callback, qjsEngine(this));
+    applyConfigEngine(callback, qjsEngine(this) );
 }
 
 void BalData::applyConfigEngine(const QJSValue &callback, QJSEngine *engine )
@@ -286,6 +278,31 @@ void BalData::applyConfigEngine(const QJSValue &callback, QJSEngine *engine )
 
 }
 
+void BalData::uploadJson(QString filePath, const QJSValue &callback){
+    uploadJsonEngine(filePath, callback, qjsEngine(this) );
+}
+void BalData::uploadJsonEngine(QString filePath, const QJSValue &callback, QJSEngine *engine )
+{
+    mcc->midiClientConnection->userDataConfig()->setCriticalErrorMsg("");
+
+    QString localPath;
+    if (filePath.startsWith("file://"))
+        localPath = QUrl(filePath).toLocalFile();
+    else
+        localPath = filePath;
+
+    QFile file(localPath);
+    if (file.exists()) {
+        if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            QString fileContent;
+            QTextStream stream(&file);
+            fileContent = stream.readAll();
+            file.close();
+            mcc->invokeMethod("wcuserdata", "applyConfig", {fileContent}, true, callback, engine);
+        }
+    }
+}
+
 void BalData::quitServerEngine(const QJSValue &callback, QJSEngine *engine)
 {
     if (midiClientConnection()->serverStatus() != MidiClientConnectionPrivate::ServerStatus::RUNNING){
@@ -296,20 +313,6 @@ void BalData::quitServerEngine(const QJSValue &callback, QJSEngine *engine)
     mcc->invokeMethod("wcuserdata", "applicationQuit", {}, true, callback, engine);
 }
 
-void BalData::uploadJson(QString filePath, const QJSValue &callback)
-{
-    mcc->midiClientConnection->userDataConfig()->setCriticalErrorMsg("");
-    QFile file(QUrl(filePath).toLocalFile());
-    if (file.exists()) {
-        if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-            QString fileContent;
-            QTextStream stream(&file);
-            fileContent = stream.readAll();
-            file.close();
-            mcc->invokeMethod("wcuserdata", "applyConfig", {fileContent}, true, callback, qjsEngine(this));
-        }
-    }
-}
 
 void BalData::startServer(int portNumber)
 {

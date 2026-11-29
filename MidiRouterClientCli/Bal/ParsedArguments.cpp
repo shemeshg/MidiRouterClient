@@ -62,6 +62,14 @@ void ParsedArguments::parseArgumentsMain(int argc, char *argv[]) {
         );
     serverPortOption.setFlags(QCommandLineOption::HiddenFromHelp);
 
+    QString loadConfigDesc = "upload config (local or remote).\n"
+                        "  --config-file  <path>    Full path to config file.\n"
+                        "  --address <address>      Remote address (ip:port).\n";
+    QCommandLineOption loadConfigOption(
+        QStringList() << "upload-config",
+        loadConfigDesc
+        );
+
 
     QString quitDesc = "Quit server (local or remote).\n"
                         "  --address <address>      Remote address (ip:port).\n";
@@ -76,16 +84,19 @@ void ParsedArguments::parseArgumentsMain(int argc, char *argv[]) {
     parser.addOption(presetNameOption);
     parser.addOption(configFileOption);
     parser.addOption(serverPortOption);
+    parser.addOption(loadConfigOption);
     parser.addOption(quitOption);
 
     parser.process(tempApp);
 
+    if (parser.isSet(configFileOption)) {
+        noneDefaultServerConfigFile = parser.value(configFileOption);
+    }
 
     if (parser.isSet(headlessOption)) {
         mode = RunMode::Headless;
         if (parser.isSet(configFileOption)) {
             isNoneDefaultServerConfigFile = true;
-            noneDefaultServerConfigFile = parser.value(configFileOption);
         }
 
         if (parser.isSet(serverPortOption)) {
@@ -121,6 +132,11 @@ void ParsedArguments::parseArgumentsMain(int argc, char *argv[]) {
     if (parser.isSet(quitOption)) {
         mode = RunMode::ApplyDefaultPreset;
         isQuit = true;
+    }
+
+    if (parser.isSet(loadConfigOption)) {
+        mode = RunMode::ApplyDefaultPreset;
+        isLoadConfig = true;
     }
 }
 
@@ -185,15 +201,24 @@ int ParsedArguments::runApplyDefaultPreset(int argc, char *argv[]){
         engine.newQObject(&quitHelper)
         );
 
-
     QJSValue callback = engine.evaluate(
         "(function(result) { QuitHelper.quit(); })"
         );
-
     if (isQuit) {
         bl.quitServerEngine(callback, &engine);
         return app.exec();
     }
+    if (isLoadConfig){
+        QFile file(noneDefaultServerConfigFile);
+        if (file.exists()) {
+            bl.uploadJsonEngine(noneDefaultServerConfigFile, callback, &engine);
+            return app.exec();
+        } else {
+            qDebug()<<"--config-file Not found"<<noneDefaultServerConfigFile;
+            return 1;
+        }
+    }
+
 
     if (isRegexPresetName){
 

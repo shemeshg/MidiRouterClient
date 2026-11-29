@@ -80,6 +80,7 @@ void applyConfig(const QJSValue &callback);
 void applyConfigEngine(const QJSValue &callback, QJSEngine *engine);
 void quitServerEngine(const QJSValue &callback, QJSEngine *engine);
 void uploadJson(QString filePath, const QJSValue &callback);
+void uploadJsonEngine(QString filePath, const QJSValue &callback,QJSEngine *engine);
 void getPortNumber(const QString &midiPortName, const QJSValue &callback);
 void setNonRegisteredParameterInt( int portNumber,int parameter,int data,QStringList channels,const QJSValue &callback);
 void sendControlChange( int portNumber,int controller,int value,QStringList channels,const QJSValue &callback);
