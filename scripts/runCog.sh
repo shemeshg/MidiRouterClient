@@ -18,7 +18,7 @@ cog -r *.hpp
 
 cd "$script_dir/.."
 cd MidiRouterClientCli/Bal
-cog -r BalDataPrivate.h BalDataPrivate.cpp BalData.h BalData.cpp
+cog -r BalDataPrivate.h BalDataPrivate.cpp BalData.h BalData.cpp BalDataStorePrivate.h BalDataStorePrivate.cpp
 
 cd "$script_dir/.."
 cd MidiRouterClientCli

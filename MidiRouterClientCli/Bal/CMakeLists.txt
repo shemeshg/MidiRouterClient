@@ -11,7 +11,9 @@ qt6_add_qml_module(Bal
       BalData.h
       BalData.cpp
       BalDataPrivate.h
-      BalDataPrivate.cpp        
+      BalDataPrivate.cpp  
+      BalDataStorePrivate.h
+      BalDataStorePrivate.cpp      
       ${CMAKE_BINARY_DIR}/config.h
       quithelper.cpp ParsedArguments.cpp
 )

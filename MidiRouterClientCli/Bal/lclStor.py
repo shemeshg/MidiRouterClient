@@ -13,13 +13,13 @@ class LclStor:
     def getLclStorCpp(self):
         s = ""
         t = Template("""
-void BalData::load${field_name_initCap}()
+void BalDataStorePrivate::load${field_name_initCap}()
 {
     ${field_type} s = settings.value("${field_name}", ${local_storage_default}).${to_type}();
     set${field_name_initCap}(s);
 }
 
-void BalData::save${field_name_initCap}(const ${field_type} s)
+void BalDataStorePrivate::save${field_name_initCap}(const ${field_type} s)
 {
     settings.setValue("${field_name}", s);
     load${field_name_initCap}();

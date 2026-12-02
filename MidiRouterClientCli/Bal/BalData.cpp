@@ -1,36 +1,15 @@
 #include "BalData.h"
 #include <QDesktopServices>
 
+
+
+
 BalData::BalData(QObject *parent)
-    : BalDataPrivate{parent}
+    : BalDataStorePrivate{parent}
 {
 
 
-/*[[[cog
-import cog
-from BalDataPrivate import localStore
 
-
-cog.outl(localStore.getLclStorCntr(),
-        dedent=True, trimblanklines=True)
-
-]]] */
-loadX();
-loadY();
-loadWidth();
-loadHeight();
-loadReqServerPortNumber();
-loadClientServerName();
-loadIsClientConnectLocal();
-loadIsAutoStartServer();
-loadClientPortNumber();
-loadIsAutoConnectClient();
-loadIsSaveConfigOnServer();
-loadDefaultFontSize();
-loadDefaultHeaderTabSelected();
-loadConnBookmarksList();
-
-//[[[end]]]
 QObject::connect(msc,&MidiServerClass::requestedServerStop, [=](){
     stopServer();
     emit requestedServerStop();
@@ -63,171 +42,7 @@ void BalData::queryRemoteMidiPorts(QString serverName, QString serverPort, const
 }
 
 
-/*[[[cog
-import cog
-from BalDataPrivate import localStore
 
-
-cog.outl(localStore.getLclStorCpp(),
-        dedent=True, trimblanklines=True)
-
-]]] */
-void BalData::loadX()
-{
-    int s = settings.value("x", 100).toInt();
-    setX(s);
-}
-
-void BalData::saveX(const int s)
-{
-    settings.setValue("x", s);
-    loadX();
-}
-void BalData::loadY()
-{
-    int s = settings.value("y", 100).toInt();
-    setY(s);
-}
-
-void BalData::saveY(const int s)
-{
-    settings.setValue("y", s);
-    loadY();
-}
-void BalData::loadWidth()
-{
-    int s = settings.value("width", 800).toInt();
-    setWidth(s);
-}
-
-void BalData::saveWidth(const int s)
-{
-    settings.setValue("width", s);
-    loadWidth();
-}
-void BalData::loadHeight()
-{
-    int s = settings.value("height", 500).toInt();
-    setHeight(s);
-}
-
-void BalData::saveHeight(const int s)
-{
-    settings.setValue("height", s);
-    loadHeight();
-}
-void BalData::loadReqServerPortNumber()
-{
-    int s = settings.value("reqServerPortNumber", 0).toInt();
-    setReqServerPortNumber(s);
-}
-
-void BalData::saveReqServerPortNumber(const int s)
-{
-    settings.setValue("reqServerPortNumber", s);
-    loadReqServerPortNumber();
-}
-void BalData::loadClientServerName()
-{
-    QString s = settings.value("clientServerName", "localhost").toString();
-    setClientServerName(s);
-}
-
-void BalData::saveClientServerName(const QString s)
-{
-    settings.setValue("clientServerName", s);
-    loadClientServerName();
-}
-void BalData::loadIsClientConnectLocal()
-{
-    bool s = settings.value("isClientConnectLocal", true).toBool();
-    setIsClientConnectLocal(s);
-}
-
-void BalData::saveIsClientConnectLocal(const bool s)
-{
-    settings.setValue("isClientConnectLocal", s);
-    loadIsClientConnectLocal();
-}
-void BalData::loadIsAutoStartServer()
-{
-    bool s = settings.value("isAutoStartServer", true).toBool();
-    setIsAutoStartServer(s);
-}
-
-void BalData::saveIsAutoStartServer(const bool s)
-{
-    settings.setValue("isAutoStartServer", s);
-    loadIsAutoStartServer();
-}
-void BalData::loadClientPortNumber()
-{
-    int s = settings.value("clientPortNumber", 12345).toInt();
-    setClientPortNumber(s);
-}
-
-void BalData::saveClientPortNumber(const int s)
-{
-    settings.setValue("clientPortNumber", s);
-    loadClientPortNumber();
-}
-void BalData::loadIsAutoConnectClient()
-{
-    bool s = settings.value("isAutoConnectClient", true).toBool();
-    setIsAutoConnectClient(s);
-}
-
-void BalData::saveIsAutoConnectClient(const bool s)
-{
-    settings.setValue("isAutoConnectClient", s);
-    loadIsAutoConnectClient();
-}
-void BalData::loadIsSaveConfigOnServer()
-{
-    bool s = settings.value("isSaveConfigOnServer", true).toBool();
-    setIsSaveConfigOnServer(s);
-}
-
-void BalData::saveIsSaveConfigOnServer(const bool s)
-{
-    settings.setValue("isSaveConfigOnServer", s);
-    loadIsSaveConfigOnServer();
-}
-void BalData::loadDefaultFontSize()
-{
-    QString s = settings.value("defaultFontSize", "").toString();
-    setDefaultFontSize(s);
-}
-
-void BalData::saveDefaultFontSize(const QString s)
-{
-    settings.setValue("defaultFontSize", s);
-    loadDefaultFontSize();
-}
-void BalData::loadDefaultHeaderTabSelected()
-{
-    QString s = settings.value("defaultHeaderTabSelected", "").toString();
-    setDefaultHeaderTabSelected(s);
-}
-
-void BalData::saveDefaultHeaderTabSelected(const QString s)
-{
-    settings.setValue("defaultHeaderTabSelected", s);
-    loadDefaultHeaderTabSelected();
-}
-void BalData::loadConnBookmarksList()
-{
-    QString s = settings.value("connBookmarksList", "[]").toString();
-    setConnBookmarksList(s);
-}
-
-void BalData::saveConnBookmarksList(const QString s)
-{
-    settings.setValue("connBookmarksList", s);
-    loadConnBookmarksList();
-}
-
-//[[[end]]]
 
 void BalData::startClient()
 {

@@ -1,13 +1,15 @@
 #pragma once
-#include "BalDataPrivate.h"
+#include "BalDataStorePrivate.h"
 #include "RtMidiRouterLib/MidiClientClass.h"
 #include "RtMidiRouterLib/MidiServerClass.h"
 #include "config.h"
-#include <QSettings>
+
 #include <QFutureWatcher>
 #include <QtConcurrent>
 
-class BalData : public BalDataPrivate
+
+
+class BalData : public BalDataStorePrivate
 
 {
     Q_OBJECT
@@ -35,31 +37,7 @@ public slots:
 
     void queryRemoteMidiPorts(QString serverName, QString serverPort, const QJSValue &callback);
    
-/*[[[cog
-import cog
-from BalDataPrivate import localStore
 
-
-cog.outl(localStore.getLclStorHdrPub(),
-        dedent=True, trimblanklines=True)
-
-]]] */
-void saveX(const int X);
-void saveY(const int Y);
-void saveWidth(const int Width);
-void saveHeight(const int Height);
-void saveReqServerPortNumber(const int ReqServerPortNumber);
-void saveClientServerName(const QString ClientServerName);
-void saveIsClientConnectLocal(const bool IsClientConnectLocal);
-void saveIsAutoStartServer(const bool IsAutoStartServer);
-void saveClientPortNumber(const int ClientPortNumber);
-void saveIsAutoConnectClient(const bool IsAutoConnectClient);
-void saveIsSaveConfigOnServer(const bool IsSaveConfigOnServer);
-void saveDefaultFontSize(const QString DefaultFontSize);
-void saveDefaultHeaderTabSelected(const QString DefaultHeaderTabSelected);
-void saveConnBookmarksList(const QString ConnBookmarksList);
-
-//[[[end]]]
 
 void onApplicationStarted();
 void startServer(int portNumber);
@@ -102,37 +80,9 @@ signals:
     void requestedServerStop();
 
 private:
-   #ifdef Q_OS_WIN
-    QSettings settings{QSettings::IniFormat, QSettings::UserScope,"shemeshg", "MidiRouterClient"};
-   #else
-    QSettings settings{"shemeshg", "MidiRouterClient"};
-   #endif
-
-/*[[[cog
-import cog
-from BalDataPrivate import localStore
 
 
-cog.outl(localStore.getLclStorHdrPrv(),
-        dedent=True, trimblanklines=True)
 
-]]] */
-void loadX();
-void loadY();
-void loadWidth();
-void loadHeight();
-void loadReqServerPortNumber();
-void loadClientServerName();
-void loadIsClientConnectLocal();
-void loadIsAutoStartServer();
-void loadClientPortNumber();
-void loadIsAutoConnectClient();
-void loadIsSaveConfigOnServer();
-void loadDefaultFontSize();
-void loadDefaultHeaderTabSelected();
-void loadConnBookmarksList();
-
-//[[[end]]]
 
 
 
